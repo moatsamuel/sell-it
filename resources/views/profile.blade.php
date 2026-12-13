@@ -51,6 +51,12 @@
                         <!-- Active Ads Tab -->
                         <div class="tab-pane fade show active" id="active-ads" role="tabpanel">
                             <div class="row g-4">
+                                @if (session('success'))
+                                    <p class="alert alert-success py-2 text-center">
+                                        {{ session("success") }}
+                                    </p>
+                                @endif
+                                @if(auth()->user()->can_sell())
                                 <!-- Ad Card 1 -->
                                 <div class="col-md-6">
                                     <div class="card h-100">
@@ -76,7 +82,6 @@
                                         </div>
                                     </div>
                                 </div>
-                                
                                 <!-- Ad Card 2 -->
                                 <div class="col-md-6">
                                     <div class="card h-100">
@@ -102,32 +107,36 @@
                                         </div>
                                     </div>
                                 </div>
+                                @else
+                                    <p class="alert alert-warning py-5 my-5 text-center font-bold">
+                                        You have not Updated Your Seller Profile. Update it to start selling
+                                    </p>
+                                @endif
+                                
+
                             </div>
                         </div>
 
-                        <!-- Settings Tab -->
+                        <!-- Settings Tab: seller Profile Tab -->
                         <div class="tab-pane fade" id="settings" role="tabpanel">
                             <div class="card border-0 shadow-sm">
                                 <div class="card-body p-4">
-                                    <h5 class="mb-4">Account Settings</h5>
-                                    <form>
+                                    <h5 class="mb-4">Seller Profile Setup</h5>
+                                    <form method="post" action="{{ route('seller.profile') }}" >
+                                        @csrf
                                         <div class="row mb-3">
-                                            <div class="col-md-6">
-                                                <label class="form-label">First Name</label>
-                                                <input type="text" class="form-control" value="Chidi">
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label class="form-label">Last Name</label>
-                                                <input type="text" class="form-control" value="Okafor">
+                                            <div class="col-md-12">
+                                                <label class="form-label">Phone</label>
+                                                <input type="text" name="phone" class="form-control" value="{{ old('phone', optional(auth()->user()->seller_profile)->phone) }}">
                                             </div>
                                         </div>
                                         <div class="mb-3">
-                                            <label class="form-label">Email Address</label>
-                                            <input type="email" class="form-control" value="chidi@example.com">
+                                            <label class="form-label">Address</label>
+                                            <input type="text" name="address" class="form-control" value="{{ old('address', optional(auth()->user()->seller_profile)->address) }}">
                                         </div>
-
                                         <button type="submit" class="custom-btn custom-btn-primary">Save Changes</button>
                                     </form>
+                                    <p>Current Seller Status: <span class="text-primary">{{ optional(auth()->user()->seller_profile)->status ?? 'Not set' }} </span></p>
                                 </div>
                             </div>
                         </div>

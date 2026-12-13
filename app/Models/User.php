@@ -46,4 +46,17 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    //  relationship
+    // how one user relates with a seller profile: this method gives me access to the profile table when i have a logged in user or access to a user
+    public function seller_profile(){
+        return $this->hasOne(Seller_Profile::class);
+    }
+
+    // a function that i can call with a user info that will return true if a user is qualified to sell based on the column in user table: can_sell
+    public function can_sell(){
+        return $this->can_sell;
+    }
+
+
 }
