@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SellerHQ - Advert Listing</title>
+    
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="bootstrap-icons/font/bootstrap-icons.css">
+    
+    <!-- Animate CSS -->
+    <link rel="stylesheet" href="css/animate.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-shop fs-4"></i> SellerHQ
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ads.html">Advertisements</a>
+                    </li>
+                </ul>
+                <div class="d-flex gap-2 align-items-center">
+                    <a href="login.html" class="custom-btn custom-btn-outline"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+                    <a href="register.html" class="custom-btn custom-btn-outline"><i class="bi bi-person-plus"></i> Register</a>
+                    <a href="create-ad.html" class="custom-btn custom-btn-primary"><i class="bi bi-plus-circle"></i> Create Ad</a>
+                    <div class="dropdown ms-1">
+                        <button class="custom-btn custom-btn-outline dropdown-toggle d-flex align-items-center gap-1" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle"></i> Hello, Chidi
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" aria-labelledby="profileDropdown">
+                            <li><a class="dropdown-item py-2" href="profile.html"><i class="bi bi-person me-2 text-muted"></i>My Profile</a></li>
+                            <li><a class="dropdown-item py-2" href="profile.html#active-ads"><i class="bi bi-card-list me-2 text-muted"></i>View My Ads</a></li>
+                            <li><a class="dropdown-item py-2" href="profile.html#settings"><i class="bi bi-gear me-2 text-muted"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2 text-danger" href="login.html"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="hero-overlay"></div>
+        <div class="container position-relative">
+            <div class="row justify-content-center animate__animated animate__fadeInDown">
+                <div class="col-lg-10">
+                    <h1 class="hero-title display-4 text-white mb-3">Find What You Need, Sell What You Don't</h1>
+                    <p class="hero-subtitle lead text-light mb-5">The simplest way to discover great deals and list your items for sale.</p>
+                    
+                    <!-- Search Form -->
+                    <div class="card p-3 shadow-lg border-0 rounded-4 mx-auto search-form-card" style="max-width: 800px;">
+                        <form action="ads.html" method="GET" class="row g-2 align-items-center">
+                            <div class="col-md-5">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-transparent border-0"><i class="bi bi-search text-muted"></i></span>
+                                    <input type="text" class="form-control border-0 shadow-none bg-transparent" placeholder="What are you looking for?" name="q">
+                                </div>
+                            </div>
+                            <div class="col-md-4 border-start d-none d-md-block">
+                                <select class="form-select border-0 shadow-none bg-transparent" name="category">
+                                    <option value="" selected>All Categories</option>
+                                    <option value="electronics">Electronics</option>
+                                    <option value="vehicles">Vehicles</option>
+                                    <option value="property">Property</option>
+                                    <option value="services">Services</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <button type="submit" class="custom-btn custom-btn-lg custom-btn-primary w-100 rounded-pill">Search</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Ads Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h3 mb-0">Featured Ads</h2>
+                <a href="ads.html" class="text-decoration-none">View all <i class="bi bi-arrow-right"></i></a>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Ad Card 1 -->
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card h-100">
+                        <img src="img/unsplash_2a8070ca.jpg" class="card-img-top" alt="Laptop">
+                        <div class="card-body">
+                            <span class="badge bg-secondary mb-2">Electronics</span>
+                            <h5 class="card-title text-truncate">MacBook Pro M1 2020</h5>
+                            <p class="card-text text-muted small mb-3">Barely used, excellent condition.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <span class="ad-price">₦899,000</span>
+                                <a href="ad-details.html" class="custom-btn custom-btn-sm custom-btn-outline">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ad Card 2 -->
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card h-100">
+                        <img src="img/unsplash_b176dbf5.jpg" class="card-img-top" alt="Phone">
+                        <div class="card-body">
+                            <span class="badge bg-secondary mb-2">Phones</span>
+                            <h5 class="card-title text-truncate">iPhone 13 Pro Max</h5>
+                            <p class="card-text text-muted small mb-3">Unlocked, 256GB storage.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <span class="ad-price">₦750,000</span>
+                                <a href="ad-details.html" class="custom-btn custom-btn-sm custom-btn-outline">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ad Card 3 -->
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card h-100">
+                        <img src="img/furniture.png" class="card-img-top" alt="Furniture">
+                        <div class="card-body">
+                            <span class="badge bg-secondary mb-2">Furniture</span>
+                            <h5 class="card-title text-truncate">Modern Office Chair</h5>
+                            <p class="card-text text-muted small mb-3">Ergonomic design, like new.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <span class="ad-price">₦120,000</span>
+                                <a href="ad-details.html" class="custom-btn custom-btn-sm custom-btn-outline">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ad Card 4 -->
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card h-100">
+                        <img src="img/unsplash_886c17a0.jpg" class="card-img-top" alt="Camera">
+                        <div class="card-body">
+                            <span class="badge bg-secondary mb-2">Photography</span>
+                            <h5 class="card-title text-truncate">Sony A7III Camera</h5>
+                            <p class="card-text text-muted small mb-3">Body only, low shutter count.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <span class="ad-price">₦1,400,000</span>
+                                <a href="ad-details.html" class="custom-btn custom-btn-sm custom-btn-outline">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="h3 fw-bold mb-2">How It Works</h2>
+                <p style="color: var(--primary-color);">Your journey with SellerHQ is simple and straightforward.</p>
+            </div>
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="p-4 border-0 shadow-sm rounded-4 bg-light h-100">
+                        <div class="d-inline-flex align-items-center justify-content-center bg-custom-primary text-white rounded-circle mb-3 shadow-sm" style="width: 60px; height: 60px;">
+                            <i class="bi bi-person-plus fs-3"></i>
+                        </div>
+                        <h4 class="h5 fw-bold">1. Create an Account</h4>
+                        <p class="text-muted small mb-0">Sign up for free to start buying or selling. It only takes a minute to join our community!</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 border-0 shadow-sm rounded-4 bg-light h-100">
+                        <div class="d-inline-flex align-items-center justify-content-center bg-custom-primary text-white rounded-circle mb-3 shadow-sm" style="width: 60px; height: 60px;">
+                            <i class="bi bi-cloud-arrow-up fs-3"></i>
+                        </div>
+                        <h4 class="h5 fw-bold">2. Post Your Ad</h4>
+                        <p class="text-muted small mb-0">Upload great photos, set a competitive price, and write a clear description of your item.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 border-0 shadow-sm rounded-4 bg-light h-100">
+                        <div class="d-inline-flex align-items-center justify-content-center bg-custom-primary text-white rounded-circle mb-3 shadow-sm" style="width: 60px; height: 60px;">
+                            <i class="bi bi-cash-coin fs-3"></i>
+                        </div>
+                        <h4 class="h5 fw-bold">3. Start Earning</h4>
+                        <p class="text-muted small mb-0">Connect directly with buyers, negotiate securely, and turn your items into cash quickly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="py-5 bg-custom-primary text-white text-center position-relative">
+        <!-- Optional faint gradient overlay for visual interest -->
+        <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 100%);"></div>
+        <div class="container py-4 position-relative">
+            <h2 class="h2 fw-bold mb-3 text-white">Ready to Declutter Your Space?</h2>
+            <p class="lead mb-4 text-white-50">Join thousands of others who are already selling their unused items on SellerHQ.</p>
+            <a href="create-ad.html" class="custom-btn custom-btn-lg custom-btn-secondary px-5 rounded-pill fw-bold shadow-sm">Post Your First Ad Now</a>
+        </div>
+    </section>
+
+    <!-- Deals of the Day Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h3 mb-0"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Deals of the Day</h2>
+                <a href="ads.html" class="text-decoration-none">View more deals <i class="bi bi-arrow-right"></i></a>
+            </div>
+            
+            <div class="row g-4 animate__animated animate__fadeInUp">
+                <!-- Deal Card 1 -->
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card h-100 border-warning border-1 shadow-sm">
+                        <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-danger shadow-sm">20% OFF</span>
+                        </div>
+                        <img src="img/unsplash_6b3aa56c.jpg" class="card-img-top" alt="Motorcycle" style="height: 180px; object-fit: cover;">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-truncate">Yamaha R6 2019</h5>
+                            <p class="card-text text-muted small mb-3">5k miles, perfect condition.</p>
+                            <div class="d-flex justify-content-between align-items-end mt-auto">
+                                <div>
+                                    <div class="text-muted small text-decoration-line-through">₦11,500,000</div>
+                                    <span class="text-danger fs-5 fw-bold">₦9,200,000</span>
+                                </div>
+                                <a href="ad-details.html" class="custom-btn custom-btn-sm custom-btn-outline fw-bold">View Deal</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deal Card 2 -->
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card h-100 border-warning border-1 shadow-sm">
+                        <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-danger shadow-sm">15% OFF</span>
+                        </div>
+                        <img src="img/unsplash_b2259288.jpg" class="card-img-top" alt="Laptop" style="height: 180px; object-fit: cover;">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-truncate">MacBook Pro 16"</h5>
+                            <p class="card-text text-muted small mb-3">Content creator's dream.</p>
+                            <div class="d-flex justify-content-between align-items-end mt-auto">
+                                <div>
+                                    <div class="text-muted small text-decoration-line-through">₦2,000,000</div>
+                                    <span class="text-danger fs-5 fw-bold">₦1,700,000</span>
+                                </div>
+                                <a href="ad-details.html" class="custom-btn custom-btn-sm custom-btn-outline fw-bold">View Deal</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Deal Card 3 -->
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card h-100 border-warning border-1 shadow-sm">
+                        <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-danger shadow-sm">Flash Sale</span>
+                        </div>
+                        <img src="img/unsplash_183558c0.jpg" class="card-img-top" alt="House" style="height: 180px; object-fit: cover;">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-truncate">Studio Apartment</h5>
+                            <p class="card-text text-muted small mb-3">First month rent discounted.</p>
+                            <div class="d-flex justify-content-between align-items-end mt-auto">
+                                <div>
+                                    <div class="text-muted small text-decoration-line-through">₦150,000/mo</div>
+                                    <span class="text-danger fs-5 fw-bold">₦100,000/mo</span>
+                                </div>
+                                <a href="ad-details.html" class="custom-btn custom-btn-sm custom-btn-outline fw-bold">View Deal</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deal Card 4 -->
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card h-100 border-warning border-1 shadow-sm">
+                        <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-danger shadow-sm">50% OFF</span>
+                        </div>
+                        <img src="img/unsplash_f417bd27.jpg" class="card-img-top" alt="Camera" style="height: 180px; object-fit: cover;">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-truncate">Vintage DSLR Camera</h5>
+                            <p class="card-text text-muted small mb-3">A collector's item.</p>
+                            <div class="d-flex justify-content-between align-items-end mt-auto">
+                                <div>
+                                    <div class="text-muted small text-decoration-line-through">₦300,000</div>
+                                    <span class="text-danger fs-5 fw-bold">₦150,000</span>
+                                </div>
+                                <a href="ad-details.html" class="custom-btn custom-btn-sm custom-btn-outline fw-bold">View Deal</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fat Footer -->
+    <footer class="footer mt-auto py-5 text-start">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-custom-primary fw-bold mb-3"><i class="bi bi-shop"></i> SellerHQ</h5>
+                    <p class="text-muted small pe-md-4">Your ultimate destination for discovering great deals and selling items you no longer need. Fast, simple, and secure.</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="text-muted text-decoration-none"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#" class="text-muted text-decoration-none"><i class="bi bi-twitter-x fs-5"></i></a>
+                        <a href="#" class="text-muted text-decoration-none"><i class="bi bi-instagram fs-5"></i></a>
+                        <a href="#" class="text-muted text-decoration-none"><i class="bi bi-linkedin fs-5"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled text-muted small">
+                        <li class="mb-2"><a href="index.html" class="text-decoration-none text-muted">Home</a></li>
+                        <li class="mb-2"><a href="ads.html" class="text-decoration-none text-muted">Browse Ads</a></li>
+                        <li class="mb-2"><a href="create-ad.html" class="text-decoration-none text-muted">Post an Ad</a></li>
+                        <li class="mb-2"><a href="profile.html" class="text-decoration-none text-muted">My Profile</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Categories</h6>
+                    <ul class="list-unstyled text-muted small">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Electronics</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Vehicles</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Property</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Services</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Contact Us</h6>
+                    <ul class="list-unstyled text-muted small">
+                        <li class="mb-2"><i class="bi bi-geo-alt me-2 text-custom-primary"></i> 123 Market Street, NY</li>
+                        <li class="mb-2"><i class="bi bi-envelope me-2 text-custom-primary"></i> support@sellerhq.com</li>
+                        <li class="mb-2"><i class="bi bi-telephone me-2 text-custom-primary"></i> +234 803 123 4567</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 text-muted border-secondary">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="text-muted small mb-0">&copy; 2026 SellerHQ. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                    <a href="#" class="text-muted small text-decoration-none me-3">Privacy Policy</a>
+                    <a href="#" class="text-muted small text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>
