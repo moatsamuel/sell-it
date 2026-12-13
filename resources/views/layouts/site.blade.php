@@ -30,16 +30,21 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link active" href="index.html">Home</a>
+                        <a class="nav-link active" href="/">Home</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="ads.html">Advertisements</a>
                     </li>
                 </ul>
                 <div class="d-flex gap-2 align-items-center">
+
+                @guest
                     <a href="login.html" class="custom-btn custom-btn-outline"><i class="bi bi-box-arrow-in-right"></i> Login</a>
                     <a href="register.html" class="custom-btn custom-btn-outline"><i class="bi bi-person-plus"></i> Register</a>
+                @endguest
+
                     <a href="create-ad.html" class="custom-btn custom-btn-primary"><i class="bi bi-plus-circle"></i> Create Ad</a>
+                @auth
                     <div class="dropdown ms-1">
                         <button class="custom-btn custom-btn-outline dropdown-toggle d-flex align-items-center gap-1" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="bi bi-person-circle"></i> Hello, Chidi
@@ -49,9 +54,15 @@
                             <li><a class="dropdown-item py-2" href="profile.html#active-ads"><i class="bi bi-card-list me-2 text-muted"></i>View My Ads</a></li>
                             <li><a class="dropdown-item py-2" href="profile.html#settings"><i class="bi bi-gear me-2 text-muted"></i>Settings</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item py-2 text-danger" href="login.html"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                            <li>
+                                <form action="{{ route('logout') }}" method="post">
+                                    @csrf
+                                    <button class="custom-btn custom-btn-danger w-100">Log Out</button>
+                                </form>
+                            </li>
                         </ul>
                     </div>
+                @endauth
                 </div>
             </div>
         </div>

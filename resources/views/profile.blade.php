@@ -17,7 +17,11 @@
                         <h4 class="mb-1"> {{ auth()->user()->name }} </h4>
                         <p class="text-muted mb-3"> Member Since {{ auth()->user()->created_at }}  </p>
                         <button class="custom-btn custom-btn-outline w-100 mb-2">Edit Profile</button>
-                        <button class="custom-btn custom-btn-danger w-100">Log Out</button>
+                        <form action="{{ route('logout') }}" method="post">
+                            @csrf
+                            <button class="custom-btn custom-btn-danger w-100">Log Out</button>
+                        </form>
+                        
                     </div>
                     
                     <div class="card">
